@@ -17,6 +17,7 @@ func main() {
 	ramp := flag.Int("ramp", 5, "RPS increment per step")
 	timeout := flag.Duration("timeout", 5*time.Second, "Per-request timeout")
 	method := flag.String("method", "GET", "HTTP method (GET/POST/HEAD etc.)")
+	headless := flag.Bool("headless", false, "Use headless Chrome for requests (recommended for Google)")
 	flag.Parse()
 
 	if *target == "" {
@@ -24,9 +25,9 @@ func main() {
 	}
 
 	fmt.Printf("Starting rate limit test for %s\n", *target)
-	fmt.Printf("Max RPS: %d | Duration: %s | Ramp: %d | Method: %s\n\n",
-		*maxRPS, *duration, *ramp, *method)
+	fmt.Printf("Max RPS: %d | Duration: %s | Ramp: %d | Method: %s | Headless: %v\n\n",
+		*maxRPS, *duration, *ramp, *method, *headless)
 
-	results := runner.RunTest(*target, *maxRPS, *ramp, *duration, *timeout, *method)
+	results := runner.RunTest(*target, *maxRPS, *ramp, *duration, *timeout, *method, *headless)
 	reporter.Summarize(results)
 }

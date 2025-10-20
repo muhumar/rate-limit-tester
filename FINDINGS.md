@@ -12,6 +12,7 @@ go run ./cmd/ratecheck \
   --max-rps 100 \
   --duration 60s \
   --ramp 10
+  --headless
 
 
 Environment: Local MacBook Pro (single IP)
